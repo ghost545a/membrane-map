@@ -316,7 +316,7 @@ fn fill_node(body: &Element, f: &'static Field, n: &'static Node) {
 
     if n.red {
         let p = el("p", "d-red");
-        p.set_text_content(Some("This is part of the science behind my ATÜ LAP project on membrane diffusion and reverse electrodialysis (RED). "));
+        p.set_text_content(Some("This is part of the science behind my project on membrane diffusion and reverse electrodialysis (RED). "));
         let a = text_el("a", "", "See the project →");
         attr(&a, "href", RED_PROJECT_URL);
         append(&p, &a);
