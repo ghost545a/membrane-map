@@ -624,7 +624,6 @@ lithium extraction could replace huge evaporation ponds with compact plants that
     },
 ];
 
-pub const RED_PROJECT_URL: &str = "https://mohammedmahram.blog/membrane-science/";
 
 pub struct Found {
     pub field: &'static Field,

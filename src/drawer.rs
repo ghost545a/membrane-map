@@ -7,7 +7,7 @@ use wasm_bindgen::prelude::*;
 use wasm_bindgen::JsCast;
 use web_sys::{Element, ScrollIntoViewOptions, ScrollLogicalPosition};
 
-use crate::data::{self, Field, Node, RED_PROJECT_URL, ROOT_TEXT, ROOT_TITLE};
+use crate::data::{self, Field, Node, ROOT_TEXT, ROOT_TITLE};
 use crate::dom::*;
 use crate::diagrams;
 use crate::map;
@@ -316,10 +316,7 @@ fn fill_node(body: &Element, f: &'static Field, n: &'static Node) {
 
     if n.red {
         let p = el("p", "d-red");
-        p.set_text_content(Some("This is part of the science behind my project on membrane diffusion and reverse electrodialysis (RED). "));
-        let a = text_el("a", "", "See the project →");
-        attr(&a, "href", RED_PROJECT_URL);
-        append(&p, &a);
+        p.set_text_content(Some("This is part of the science behind my project on membrane diffusion and reverse electrodialysis (RED)."));
         append(body, &p);
     }
 
