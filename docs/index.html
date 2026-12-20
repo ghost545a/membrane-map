@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Membrane Map: fields & discoveries of membrane science</title>
+  <meta name="description" content="An interactive roadmap-style mind map of membrane science: ten fields, their landmark discoveries since 1748 and the most important breakthroughs of 2020–2026. Built in Rust + WebAssembly by Mohammed Anwar Mahram.">
+  <meta name="author" content="Mohammed Anwar Mahram">
+  <link rel="canonical" href="https://mohammedmahram.blog/membrane-map/">
+  <meta property="og:title" content="Membrane Map">
+  <meta property="og:description" content="Ten fields of membrane science, their landmark discoveries and the newest breakthroughs, in one interactive map.">
+  <meta property="og:url" content="https://mohammedmahram.blog/membrane-map/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://mohammedmahram.blog/membrane-map/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Membrane Map: ten fields of membrane science shown as a roadmap with discoveries on each side">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Membrane Map">
+  <meta name="twitter:description" content="Ten fields of membrane science, their landmark discoveries and the newest breakthroughs, in one interactive map.">
+  <meta name="twitter:image" content="https://mohammedmahram.blog/membrane-map/img/og.png">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/map.css">
+  <link rel="modulepreload" href="pkg/membrane_map.js">
+</head>
+<body>
+  <nav class="topbar" aria-label="Site">
+    <a class="brand" href="./">Membrane Map</a>
+    <div class="topbar-links">
+      <a href="#pore-sizes" class="hide-sm">Pore sizes</a>
+      <a href="#highlights" class="hide-sm">Highlights</a>
+      <a href="https://mohammedmahram.blog/membrane-science/">My RED project</a>
+      <a href="https://mohammedmahram.blog/">Portfolio</a>
+    </div>
+  </nav>
+
+  <main id="app">
+    <div class="loading" role="status">
+      <h1>Membrane Map</h1>
+      <p>Loading the map…</p>
+    </div>
+    <noscript>
+      <p class="noscript">This map is a Rust program compiled to WebAssembly, so it needs JavaScript turned on in a modern browser.</p>
+    </noscript>
+  </main>
+
+  <footer class="footer">
+    <p>Made by <a href="https://mohammedmahram.blog/">Mohammed Anwar Mahram</a>, chemical engineering, Atılım University.
+      Written in Rust and compiled to WebAssembly.</p>
+    <p class="footer-small">Each discovery links to its source. The history draws on R. W. Baker, <em>Membrane Technology and Applications</em>, and
+      H. K. Lonsdale, “The growth of membrane technology”, <em>J. Membr. Sci.</em> (1982),
+      <a href="https://doi.org/10.1016/s0376-7388(00)81408-8">doi:10.1016/s0376-7388(00)81408-8</a>.
+      Photos are from Wikimedia Commons, public domain or Creative Commons as credited under each one; the field diagrams and pore-size chart were drawn for this site. Corrections are welcome.</p>
+  </footer>
+
+  <script type="module">
+    import init from "./pkg/membrane_map.js";
+    init().catch((err) => {
+      console.error(err);
+      const app = document.getElementById("app");
+      app.innerHTML = '<p class="noscript">The map could not start. Your browser may not support WebAssembly; please try an up-to-date browser.</p>';
+    });
+  </script>
+</body>
+</html>
