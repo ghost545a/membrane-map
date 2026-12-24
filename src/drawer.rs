@@ -253,6 +253,22 @@ fn fill_field(body: &Element, f: &'static Field) {
     }
     append(body, &facts);
 
+    if !f.numbers.is_empty() {
+        append(body, &text_el("h3", "d-sub", "Key numbers"));
+        let nums = el("dl", "d-nums");
+        for n in f.numbers {
+            let row = el("div", "d-num");
+            append(&row, &text_el("dt", "", n.label));
+            let dd = text_el("dd", "", n.value);
+            let src = text_el("span", "d-num-src", "Source: ");
+            append(&src, &ext_link(n.source, n.url));
+            append(&dd, &src);
+            append(&row, &dd);
+            append(&nums, &row);
+        }
+        append(body, &nums);
+    }
+
     append(body, &text_el("h3", "d-sub", &format!("{} discoveries in this field", f.nodes.len())));
     let list = el("ol", "d-list");
     for n in f.nodes {

@@ -16,7 +16,7 @@ const PX: f64 = 9.0;
 const X1850: f64 = 136.0;
 const BREAK_X: f64 = 104.0;
 /// Room after 2026 for the last labels.
-const TAIL: f64 = 250.0;
+const TAIL: f64 = 300.0;
 const ROW_H: f64 = 32.0;
 const GAP: f64 = 10.0;
 

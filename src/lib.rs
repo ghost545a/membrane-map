@@ -10,6 +10,7 @@ mod pores;
 mod sheet;
 mod timeline;
 mod drawer;
+mod glossary;
 mod highlights;
 mod map;
 mod photos;

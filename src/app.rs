@@ -8,7 +8,7 @@ use web_sys::{Element, HtmlInputElement, KeyboardEvent};
 
 use crate::data::{self, FIELDS};
 use crate::dom::*;
-use crate::{drawer, highlights, map, pores, timeline};
+use crate::{drawer, glossary, highlights, map, pores, timeline};
 
 #[derive(Clone, Copy, PartialEq)]
 pub enum Mode {
@@ -83,6 +83,7 @@ pub fn mount() -> Result<(), JsValue> {
     append(&app, &map::render());
     append(&app, &timeline::render());
     append(&app, &pores::render());
+    append(&app, &glossary::render());
     append(&app, &highlights::render());
     append(&document().body().unwrap(), &drawer::render());
 

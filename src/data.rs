@@ -11,9 +11,23 @@ pub struct Field {
     pub overview: &'static str,
     pub driving_force: &'static str,
     pub applications: &'static str,
+    /// Typical figures and materials, each with its own source.
+    pub numbers: &'static [Number],
     /// Hue (0–360) used to tint this branch.
     pub hue: u16,
     pub nodes: &'static [Node],
+}
+
+pub struct Number {
+    pub label: &'static str,
+    pub value: &'static str,
+    /// Name and link of the source.
+    pub source: &'static str,
+    pub url: &'static str,
+}
+
+const fn num(label: &'static str, value: &'static str, source: &'static str, url: &'static str) -> Number {
+    Number { label, value, source, url }
 }
 
 pub struct Node {
@@ -72,6 +86,9 @@ bladder, and what pressure does it build? Between 1748 and the 1920s scientists 
 made the first synthetic membranes, measured osmotic pressure and gave it a law. Every later field rests on this work.",
         driving_force: "Differences in concentration (chemical potential) across a semi-permeable barrier.",
         applications: "The theory behind every membrane process; laboratory filtration.",
+        numbers: &[
+            num("Osmotic pressure of seawater", "About 27 bar", "Wikipedia: Reverse osmosis", "https://en.wikipedia.org/wiki/Reverse_osmosis"),
+        ],
         hue: 32,
         nodes: &[
             Node { id: "nollet", title: "Osmosis discovered", year: "1748", y: 1748,
@@ -105,6 +122,11 @@ osmotic pressure π = cRT. In 1901 he received the first Nobel Prize in Chemistr
                 why: "π = cRT is still the first equation of membrane engineering. It sets the minimum pressure a \
 reverse-osmosis plant must apply, and the maximum energy an osmotic power plant can extract.",
                 landmark: true, cite: "J. H. van ’t Hoff, “Die Rolle des osmotischen Druckes in der Analogie zwischen Lösungen und Gasen”, Zeitschrift für Physikalische Chemie (1887)", doi: "10.1515/zpch-1887-0151", more: &[("NobelPrize.org: van ’t Hoff, Chemistry 1901", "https://www.nobelprize.org/prizes/chemistry/1901/hoff/facts/")], ..N },
+            Node { id: "ultrafiltration", title: "Ultrafiltration named", year: "1907", y: 1907,
+                people: "Heinrich Bechhold",
+                summary: "Bechhold filtered colloids through thin gel-like membranes and gave the method its name, ultrafiltration. It \
+let researchers separate particles far too small for ordinary filter paper.",
+                cite: "H. Bechhold, “Kolloidstudien mit der Filtrationsmethode”, Zeitschrift für Physikalische Chemie (1907)", doi: "10.1515/zpch-1907-0113", more: &[("History of Medicine: Bechhold’s ultrafiltration", "https://historyofmedicine.com/id/3285")], ..N },
             Node { id: "donnan", title: "Donnan equilibrium", year: "1911", y: 1911,
                 people: "Frederick G. Donnan",
                 summary: "Donnan described how fixed charges on one side of a membrane distribute the mobile ions \
@@ -128,6 +150,10 @@ how fast water and salt move, how ions carry current, and why a better membrane 
 1855 are still in daily use, and the basic mechanism of reverse osmosis was being argued about again in the 2020s.",
         driving_force: "Gradients of concentration, pressure and electrical potential.",
         applications: "Membrane design, process simulation and plant scale-up.",
+        numbers: &[
+            num("Least possible energy to desalinate seawater, turning half of it into fresh water", "About 1 kWh per m³ of fresh water", "Physics Today (2015)", "https://aip.brightspotcdn.com/PTO.v68.i6.66_1.online.pdf"),
+            num("Voltage from a tenfold proton difference across a membrane (one pH unit)", "About 60 mV", "Cell Biology by the Numbers", "https://book.bionumbers.org/what-is-the-electric-potential-difference-across-membranes/"),
+        ],
         hue: 260,
         nodes: &[
             Node { id: "fick", title: "Fick's laws of diffusion", year: "1855", y: 1855,
@@ -159,12 +185,24 @@ which is why reverse osmosis works.",
                 why: "For more than 50 years this was the standard picture of reverse osmosis, forward osmosis and \
 gas separation. Almost every membrane datasheet's permeability coefficients come from it.",
                 landmark: true, cite: "H. K. Lonsdale, U. Merten, R. L. Riley, “Transport properties of cellulose acetate osmotic membranes”, Journal of Applied Polymer Science (1965)", doi: "10.1002/app.1965.070090413", more: &[], ..N },
+            Node { id: "spiegler-kedem", title: "Spiegler–Kedem model", year: "1966", y: 1966,
+                people: "K. S. Spiegler; Ora Kedem",
+                summary: "A description of reverse osmosis with just three numbers for each membrane: how easily water passes, how \
+easily salt passes, and how strongly the membrane reflects salt. It is still used to fit nanofiltration and \
+RO data.",
+                cite: "K. S. Spiegler, O. Kedem, “Thermodynamics of hyperfiltration (reverse osmosis): criteria for efficient membranes”, Desalination (1966)", doi: "10.1016/s0011-9164(00)80018-1", more: &[], ..N },
             Node { id: "cp", title: "Concentration polarization & fouling", year: "1960s–1980s", y: 1970,
                 people: "Many; Hermia's blocking laws (1982)",
                 summary: "Rejected solutes pile up at the membrane surface, which raises the osmotic pressure there \
 and lets material deposit, block pores and form cake layers. Managing this boundary layer is the daily work of every \
 membrane plant.",
                 cite: "J. Hermia, “Constant pressure blocking filtration laws: application to power-law non-Newtonian fluids”, Transactions of the IChemE (1982)", doi: "", more: &[("Wikipedia: Concentration polarization", "https://en.wikipedia.org/wiki/Concentration_polarization")], ..N },
+            Node { id: "angstrom-slits", title: "Ions in ångström-scale slits", year: "2017", y: 2017,
+                people: "Ali Esfandiar, Radha Boya, Andre Geim et al. (Manchester)",
+                summary: "By stacking atomically flat crystals, this team made slits less than a nanometre high. Ions whose water \
+shell is wider than the slit still got through, only more slowly, so the shell is squeezable and not a hard \
+ball.",
+                cite: "A. Esfandiar, B. Radha, F. Wang et al., “Size effect in ion transport through angstrom-scale slits”, Science (2017)", doi: "10.1126/science.aan5275", more: &[], ..N },
             Node { id: "pore-flow", title: "Pore flow, not solution–diffusion?", year: "2023", y: 2023,
                 people: "Li Wang, … Menachem Elimelech",
                 summary: "Using molecular simulations and solvent-permeation experiments, this team argued that water \
@@ -184,10 +222,23 @@ If it holds, new membranes will be designed by tuning pore networks and friction
 Microfiltration removes bacteria, ultrafiltration removes viruses and proteins, nanofiltration removes hardness \
 and organics, and reverse osmosis removes the salt itself. Two inventions, the asymmetric membrane and the \
 thin-film composite, made seawater desalination practical.",
-        driving_force: "Hydraulic pressure, from about 1 bar (MF) to 60–80 bar (seawater RO).",
+        driving_force: "Hydraulic pressure, from about 1 bar (MF) to 40–82 bar (seawater RO).",
         applications: "Desalination, drinking water, wastewater reuse, dairy and juice, pharmaceuticals, ultrapure water.",
+        numbers: &[
+            num("Operating pressure", "MF 0.2–2 bar · UF 1–10 bar · NF 5–20 bar · RO 10–150 bar", "Christensen & Gilabert-Oriol, IWA Publishing (2024)", "https://doi.org/10.2166/9781789062977_0027"),
+            num("Pressure for seawater RO", "40–82 bar", "Wikipedia: Reverse osmosis", "https://en.wikipedia.org/wiki/Reverse_osmosis"),
+            num("Energy used by large, new seawater RO plants", "About 3–4 kWh per m³", "Physics Today (2015)", "https://aip.brightspotcdn.com/PTO.v68.i6.66_1.online.pdf"),
+            num("Typical materials for RO and NF", "A thin polyamide film on a polysulfone or polyethersulfone support", "Wikipedia: Thin-film composite membrane", "https://en.wikipedia.org/wiki/Thin-film_composite_membrane"),
+            num("Typical materials for UF", "Mostly polymers such as polysulfone, polypropylene and cellulose acetate; ceramics for hot liquids", "Wikipedia: Ultrafiltration", "https://en.wikipedia.org/wiki/Ultrafiltration"),
+            num("Typical materials for MF", "Cellulose acetate, PVDF, polysulfone and polyethersulfone", "Wikipedia: Microfiltration", "https://en.wikipedia.org/wiki/Microfiltration"),
+        ],
         hue: 205,
         nodes: &[
+            Node { id: "reid-breton", title: "Cellulose acetate rejects salt", year: "1959", y: 1959,
+                people: "Charles E. Reid; E. J. Breton (Florida)",
+                summary: "Reid and Breton showed that a cellulose acetate film holds back salt while letting water through under \
+pressure. The flow was too small to be practical, which is the problem Loeb and Sourirajan solved next.",
+                cite: "C. E. Reid, E. J. Breton, “Water and ion flow across cellulosic membranes”, Journal of Applied Polymer Science (1959)", doi: "10.1002/app.1959.070010202", more: &[], ..N },
             Node { id: "loeb-sourirajan", title: "Asymmetric RO membrane", year: "1960", y: 1960,
                 people: "Sidney Loeb; Srinivasa Sourirajan (UCLA)",
                 summary: "Loeb and Sourirajan cast cellulose acetate so that a very thin dense skin formed on top of \
@@ -216,16 +267,50 @@ was patented in 1981.",
 It gave much higher salt rejection and flux than cellulose acetate, and together with energy recovery it cut the \
 energy needed to desalinate seawater several times over.",
                 landmark: true, cite: "J. E. Cadotte et al., “Interfacial synthesis in the preparation of reverse osmosis membranes”, Journal of Macromolecular Science A (1981)", doi: "10.1080/00222338108056764", more: &[("J. E. Cadotte, US Patent 4,277,344 (1981)", "https://patents.google.com/patent/US4277344A")], ..N },
+            Node { id: "nanofiltration", title: "Nanofiltration gets its name", year: "mid-1980s", y: 1984,
+                people: "Peter Eriksson (FilmTec)",
+                summary: "Membranes between RO and ultrafiltration had been called “loose RO”. FilmTec's name, nanofiltration, came \
+from their pore size of about one nanometre. They let most table salt pass but hold back hardness, sulfate \
+and larger organics, at lower pressure than RO.",
+                cite: "P. Eriksson, “Nanofiltration extends the range of membrane filtration”, Environmental Progress (1988)", doi: "10.1002/ep.3300070116", more: &[], ..N },
             Node { id: "mbr", title: "Submerged membrane bioreactor", year: "1989", y: 1989,
                 people: "Kazuo Yamamoto et al.",
                 summary: "Yamamoto immersed hollow-fibre membranes directly in the activated-sludge tank and pulled \
 clean water out under suction. This made membrane bioreactors cheap enough for municipal wastewater.",
                 cite: "K. Yamamoto et al., “Direct solid-liquid separation using hollow fiber membrane in an activated sludge aeration tank”, Water Science and Technology (1989)", doi: "10.2166/wst.1989.0209", more: &[], ..N },
+            Node { id: "tfn", title: "Thin-film nanocomposite RO", year: "2007", y: 2007,
+                people: "Byeong-Heon Jeong; Eric Hoek et al.",
+                summary: "Tiny zeolite crystals were mixed into the polyamide layer of an RO membrane while it formed. At the highest \
+loading, water passed almost twice as fast as through the same membrane without zeolite, with equal salt \
+rejection.",
+                cite: "B.-H. Jeong, E. M. V. Hoek et al., “Interfacial polymerization of thin film nanocomposites: a new concept for reverse osmosis membranes”, Journal of Membrane Science (2007)", doi: "10.1016/j.memsci.2007.02.025", more: &[], ..N },
             Node { id: "nanofilm", title: "Sub-10 nm polyamide nanofilms", year: "2015", y: 2015,
                 people: "Santanu Karan; Zhiwei Jiang; Andrew Livingston",
                 summary: "Using a sacrificial nanostrand layer, this team made polyamide separating layers under 10 nm \
 thick. Solvent permeance through them was about two orders of magnitude higher than through commercial membranes.",
                 cite: "S. Karan, Z. Jiang, A. G. Livingston, “Sub–10 nm polyamide nanofilms with ultrafast solvent transport for molecular separation”, Science (2015)", doi: "10.1126/science.aaa5058", more: &[], ..N },
+            Node { id: "turing", title: "Turing-pattern membranes", year: "2018", y: 2018,
+                people: "Zhe Tan, Lin Zhang et al. (Zhejiang)",
+                summary: "Alan Turing's theory explains how two chemicals that spread at different speeds form spots and stripes. \
+Slowing one monomer during polyamide formation gave membranes with such bumps and tubes, and they carried \
+water better.",
+                cite: "Z. Tan, S. Chen, X. Peng, L. Zhang, C. Gao, “Polyamide membranes with nanoscale Turing structures for water purification”, Science (2018)", doi: "10.1126/science.aar6308", more: &[], ..N },
+            Node { id: "ro-density", title: "Mapping density inside RO films", year: "2021", y: 2021,
+                people: "Tyler Culp, Manish Kumar, Enrique Gomez et al.",
+                summary: "Electron microscopy gave three-dimensional density maps of polyamide desalination membranes made on an \
+industrial line. Uneven density inside the film slowed water down, and thicker films could even be the more \
+permeable ones.",
+                why: "It gives manufacturers a clear target: an even film, not only a thin one, lets more water through without \
+losing salt rejection.",
+                recent: true, cite: "T. E. Culp et al., “Nanoscale control of internal inhomogeneity enhances water transport in desalination membranes”, Science (2021)", doi: "10.1126/science.abb8518", more: &[], ..N },
+            Node { id: "polyester-ro", title: "Chlorine-proof polyester RO", year: "2024", y: 2024,
+                people: "Yujian Yao, Xuan Zhang, Menachem Elimelech et al.",
+                summary: "A polyester RO membrane, made by the same kind of interfacial reaction as polyamide, combined good water \
+flow with high rejection of salt and boron. It fully resisted chlorine, and its very smooth surface \
+collected less fouling and scale.",
+                why: "Chlorine is the usual way to keep water systems clean, but it destroys polyamide, so plants must remove it \
+before the membranes. A membrane that tolerates it could remove several pretreatment steps.",
+                recent: true, cite: "Y. Yao et al., “More resilient polyester membranes for high-performance reverse osmosis desalination”, Science (2024)", doi: "10.1126/science.adk0632", more: &[], ..N },
             Node { id: "toray-2026", title: "Single-pass seawater RO elements", year: "2026", y: 2026,
                 people: "Toray Industries",
                 summary: "Toray announced seawater RO elements for sale from October 2026, with salt permeability \
@@ -234,6 +319,14 @@ the usual second RO pass.",
                 why: "Removing the second pass cuts pumps, membranes and energy from a desalination plant. These are \
 manufacturer figures, and field data will show how much is realised.",
                 recent: true, cite: "Toray Industries, press release on next-generation seawater RO membranes (2026); no paper yet", doi: "", more: &[("Toray press release", "https://www.toray.com/news/article.html?contentId=jvkcoijc")], ..N },
+            Node { id: "flocean", title: "Subsea desalination plant", year: "2026", y: 2026,
+                people: "Flocean (Norway)",
+                summary: "In June 2026 Flocean announced the first fresh water from Flocean One, an RO system about 500 m deep off \
+Norway's west coast. At that depth the sea itself supplies much of the pressure that land plants make with \
+pumps.",
+                why: "The company says this cuts energy use by 40–50% compared with a coastal plant. That figure has not been \
+confirmed independently, and the plant will show how well RO modules last on the seabed.",
+                recent: true, cite: "Flocean, press release “Flocean produces first drinkable water from commercial scale subsea desalination plant” (22 June 2026)", doi: "", more: &[("Flocean press release (Business Wire)", "https://www.businesswire.com/news/home/20260622233879/en/")], ..N },
         ],
     },
     // 4 ─────────────────────────────────────────────────────────────────
@@ -247,6 +340,12 @@ desalinate water (electrodialysis), make chlorine and caustic soda, split water 
 in reverse to harvest energy.",
         driving_force: "Electrical potential difference (current through the stack).",
         applications: "Brackish desalination, chlor-alkali, food and chemical processing, acid/base production, ocean carbon removal.",
+        numbers: &[
+            num("Energy to desalinate brackish water by electrodialysis", "About 0.3–1.5 kWh per m³", "Open-access study (2025)", "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12388712/"),
+            num("Reported working life of electrodialysis membranes", "7–10 years", "Open-access study (2025)", "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12388712/"),
+            num("Electricity to make caustic soda in the chlor-alkali process", "About 2,500 kWh per tonne", "Wikipedia: Chloralkali process", "https://en.wikipedia.org/wiki/Chloralkali_process"),
+            num("Typical materials", "Polymers carrying fixed charges: sulfonic acid groups for cation exchange, quaternary amines for anion exchange", "US Patent 8,703,831", "https://patents.google.com/patent/US8703831B2/en"),
+        ],
         hue: 145,
         nodes: &[
             Node { id: "meyer-strauss", title: "Multicompartment electrodialysis", year: "1940", y: 1940,
@@ -269,21 +368,27 @@ on this map goes back to them.",
 backbone that survives chlorine and hot acid. It became the standard membrane for chlor-alkali cells and for \
 proton-exchange-membrane fuel cells and electrolysers.",
                 cite: "K. A. Mauritz, R. B. Moore, “State of understanding of Nafion”, Chemical Reviews (2004), review", doi: "10.1021/cr0207123", more: &[], ..N },
-            Node { id: "chloralkali", title: "Membrane chlor-alkali cells", year: "1975", y: 1975,
-                people: "Asahi Kasei and others",
-                summary: "Perfluorinated membranes replaced mercury and asbestos-diaphragm cells in making chlorine \
-and sodium hydroxide. The industry became cleaner and used less energy, and membrane cells are now the norm.",
-                cite: "M. Seko et al., “Electrolysis cell design for ion exchange membrane chlor-alkali process”, in Electrochemical Cell Design (1984)", doi: "10.1007/978-1-4613-2795-0_7", more: &[], ..N },
             Node { id: "edr", title: "Electrodialysis reversal (EDR)", year: "1970s", y: 1974,
                 people: "Ionics",
                 summary: "EDR switches the electrode polarity several times an hour, so scale and fouling that build \
 up on one side are washed off. It made electrodialysis reliable for hard, dirty brackish waters.",
                 cite: "W. E. Katz, “The electrodialysis reversal (EDR) process”, Desalination (1979)", doi: "10.1016/s0011-9164(00)88124-2", more: &[], ..N },
+            Node { id: "chloralkali", title: "Membrane chlor-alkali cells", year: "1975", y: 1975,
+                people: "Asahi Kasei and others",
+                summary: "Perfluorinated membranes replaced mercury and asbestos-diaphragm cells in making chlorine \
+and sodium hydroxide. The industry became cleaner and used less energy, and membrane cells are now the norm.",
+                cite: "M. Seko et al., “Electrolysis cell design for ion exchange membrane chlor-alkali process”, in Electrochemical Cell Design (1984)", doi: "10.1007/978-1-4613-2795-0_7", more: &[], ..N },
             Node { id: "bipolar", title: "Bipolar membranes", year: "1970s–1980s", y: 1980,
                 people: "Many groups; e.g. K. J. Liu, F. P. Chlanda",
                 summary: "A bipolar membrane bonds a cation and an anion layer together. Under current, water splits \
 at the junction into H⁺ and OH⁻, so salt can be turned into acid and base without adding chemicals.",
                 cite: "J. Pärnamäe et al., “Bipolar membranes: a review on principles, latest developments, and applications”, Journal of Membrane Science (2021), review", doi: "10.1016/j.memsci.2020.118538", more: &[], ..N },
+            Node { id: "mcdi", title: "Membrane capacitive deionization", year: "2010", y: 2010,
+                people: "Maarten Biesheuvel; Bert van der Wal",
+                summary: "Two porous electrodes pull salt ions out of water when a voltage is applied. Placing ion-exchange membranes \
+in front of them stops ions of the wrong charge from leaking out, so more salt is removed. The paper backed \
+its theory with pilot-plant data.",
+                cite: "P. M. Biesheuvel, A. van der Wal, “Membrane capacitive deionization”, Journal of Membrane Science (2010)", doi: "10.1016/j.memsci.2009.09.043", more: &[], ..N },
             Node { id: "ocean-co2", title: "Electrodialysis for ocean CO₂ removal", year: "2025", y: 2025,
                 people: "Captura; Ebb Carbon",
                 summary: "Start-ups use electrodialysis to split seawater into acid and base streams. These are used \
@@ -305,6 +410,12 @@ directly into current across ion-exchange membranes, and pressure-retarded osmos
 that drives a turbine. Brine from desalination plants makes the gradient even larger.",
         driving_force: "Salinity (chemical potential) difference between two solutions.",
         applications: "Renewable baseload power at estuaries; energy recovery from desalination brine and salt works.",
+        numbers: &[
+            num("Energy released when river water mixes with the sea", "0.81 kWh per m³ of river water, of which PRO could recover at most 0.75", "Yip & Elimelech (2012)", "https://doi.org/10.1021/es300060m"),
+            num("Calculated energy efficiency of reverse electrodialysis, with equal volumes of sea and river water", "About 33–44%", "Yip et al. (2014)", "https://doi.org/10.1021/es5005413"),
+            num("Power that could really be extracted at the world's river mouths", "Estimates differ widely: 625 TWh a year (2016), later revised to 399 GW, or about 3,500 TWh a year", "Alvarez-Silva et al., Tethys Engineering", "https://tethys-engineering.pnnl.gov/publications/extended-assessment-globally-extractable-salinity-gradient-energy-river-mouths"),
+            num("Typical materials for reverse electrodialysis", "Alternating cation- and anion-exchange membranes", "Weinstein & Leitz (1976)", "https://doi.org/10.1126/science.191.4227.557"),
+        ],
         hue: 190,
         nodes: &[
             Node { id: "pattle", title: "Reverse electrodialysis proposed", year: "1954", y: 1954,
@@ -319,11 +430,23 @@ This is the starting point for every RED stack since, including the lab RED rig 
                 summary: "Loeb, co-inventor of the RO membrane, proposed running osmosis against pressure: fresh water \
 permeates into pressurised seawater, and the extra volume flow drives a turbine.",
                 cite: "S. Loeb, “Osmotic power plants”, Science (1975)", doi: "10.1126/science.189.4203.654", more: &[], ..N },
+            Node { id: "dialytic-battery", title: "The dialytic battery", year: "1976", y: 1976,
+                people: "John Weinstein; Frank Leitz",
+                summary: "Weinstein and Leitz modelled and tested a stack of alternating ion-exchange membranes that makes electricity \
+from river and sea water, which is reverse electrodialysis. They judged that major, but not impossible, \
+improvements were needed to make it affordable.",
+                cite: "J. N. Weinstein, F. B. Leitz, “Electric power from differences in salinity: the dialytic battery”, Science (1976)", doi: "10.1126/science.191.4227.557", more: &[], ..N },
             Node { id: "statkraft", title: "Tofte osmotic prototype", year: "2009", y: 2009,
                 people: "Statkraft (Norway)",
                 summary: "The world's first osmotic power prototype, a PRO plant at Tofte, opened in November 2009. \
 Membrane power density stayed too low to be economic, and Statkraft stopped the programme in 2013–2014.",
                 cite: "S. E. Skilhagen, J. E. Dugstad, R. J. Aaberg, “Osmotic power: power production based on the osmotic pressure difference between waters with varying salt gradients”, Desalination (2008)", doi: "10.1016/j.desal.2007.02.045", more: &[("Wikipedia: Osmotic power", "https://en.wikipedia.org/wiki/Osmotic_power")], ..N },
+            Node { id: "capmix", title: "Capacitive mixing", year: "2009", y: 2009,
+                people: "Doriano Brogioli",
+                summary: "Brogioli charged two porous electrodes in salt water, then replaced it with fresh water. The stored \
+electrical energy rose, and the extra could be taken out. It is a way to harvest salinity differences \
+without a turbine or a membrane stack.",
+                cite: "D. Brogioli, “Extracting renewable energy from a salinity difference using a capacitor”, Physical Review Letters (2009)", doi: "10.1103/PhysRevLett.103.058501", more: &[], ..N },
             Node { id: "bnnt", title: "Nanotube osmotic power", year: "2013", y: 2013,
                 people: "Alessandro Siria, Lydéric Bocquet et al.",
                 summary: "A single boron-nitride nanotube between salt solutions carried a huge osmotic current, which \
@@ -348,6 +471,13 @@ brine against fresher water. It follows a 2021 prototype and is billed as the fi
                 why: "High-salinity industrial brine gives far more power per membrane area than seawater does, \
 and the plant is a sign that osmotic power can pay its way in niche sites first.",
                 recent: true, cite: "Nobian, “Pilot project with SaltPower” (company page); EU CORDIS project 954045", doi: "", more: &[("Nobian: Pilot project with SaltPower", "https://nobian.com/pilot-project-with-saltpower"), ("CORDIS project 954045", "https://cordis.europa.eu/project/id/954045")], ..N },
+            Node { id: "sweetch", title: "Rhône osmotic test site", year: "2024", y: 2024,
+                people: "Sweetch Energy; Compagnie Nationale du Rhône",
+                summary: "Since October 2024 the French company Sweetch Energy has been testing its osmotic membranes at the Barcarin \
+lock, where the Rhône meets the Mediterranean, with support from the river's operator CNR.",
+                why: "The plants in Denmark and Fukuoka run on concentrated brine. This site tests the harder case, ordinary river and sea \
+water, at the mouth of a major river. Published power figures conflict, so none is given here.",
+                recent: true, cite: "L’Usine Nouvelle, 4 April 2025, pp. 82–83 (trade press); no peer-reviewed results yet", doi: "", more: &[("L’Usine Nouvelle article (PDF, in French)", "https://www.syndicat-energies-renouvelables.fr/wp-content/uploads/2025/05/Usine-Nouvelle-04-04-2025-Pages-8283.pdf")], ..N },
             Node { id: "fukuoka", title: "Fukuoka osmotic power plant", year: "2025", y: 2025,
                 people: "Fukuoka District Waterworks Agency",
                 summary: "Japan's first osmotic power plant began operating on 5 August 2025 at the Uminonakamichi Nata \
@@ -371,6 +501,11 @@ capture without boiling or freezing anything. The field's central problem is the
 and selectivity, which the Robeson upper bound maps out.",
         driving_force: "Partial-pressure difference of each gas.",
         applications: "H₂ recovery, N₂ from air, CO₂ removal from natural gas and biogas, carbon capture.",
+        numbers: &[
+            num("Largest membrane CO₂-capture plant (design value)", "150 tonnes of CO₂ a day", "MTR Carbon Capture", "https://mtrccs.com/projects/dry-fork-150-ton-demonstration-plant/"),
+            num("CO₂/CH₄ selectivity of the pure polymers (35 °C, 2 atm)", "Polysulfone 22 · cellulose acetate 33 · polyimides 58–102", "Review in Membranes (2022)", "https://doi.org/10.3390/membranes12010071"),
+            num("Typical materials", "Cellulose acetate, polysulfone and polyimide", "Review in Membranes (2022)", "https://doi.org/10.3390/membranes12010071"),
+        ],
         hue: 0,
         nodes: &[
             Node { id: "graham-gas", title: "Gas permeation through rubber", year: "1866", y: 1866,
@@ -391,6 +526,12 @@ defects. These were the first gas-separation membranes to succeed commercially, 
                 why: "Prism launched the gas-separation industry. Nitrogen generators, natural-gas sweetening and \
 today's carbon-capture membranes all followed, and the defect-sealing coating method is still used.",
                 landmark: true, cite: "J. M. S. Henis, M. K. Tripodi, “Composite hollow fiber membranes for gas separation: the resistance model approach”, Journal of Membrane Science (1981)", doi: "10.1016/S0376-7388(00)82312-1", more: &[], ..N },
+            Node { id: "carbon-sieve", title: "Carbon molecular sieve membranes", year: "1983", y: 1983,
+                people: "Jacob Koresh; Abraham Soffer",
+                summary: "Heating a polymer until only carbon is left gave a membrane whose pores are no wider than single molecules. \
+It was both more permeable and more selective than the polymer membranes known then, and heat treatment \
+could tune the pores.",
+                cite: "J. E. Koresh, A. Soffer, “Molecular sieve carbon permselective membrane. Part I. Presentation of a new device for gas mixture separation”, Separation Science and Technology (1983)", doi: "10.1080/01496398308068576", more: &[], ..N },
             Node { id: "robeson", title: "Robeson upper bound", year: "1991 / 2008", y: 1991,
                 people: "Lloyd M. Robeson",
                 summary: "Plotting selectivity against permeability for hundreds of polymers, Robeson found an upper \
@@ -406,6 +547,21 @@ micropores. They have very high gas permeability and helped push the upper bound
                 summary: "Heating certain polyimides rearranges them into rigid polybenzoxazoles with hourglass-shaped \
 cavities. The resulting membranes separate CO₂ from methane far beyond the 1991 upper bound.",
                 cite: "H. B. Park et al., “Polymers with cavities tuned for fast selective transport of small molecules and ions”, Science (2007)", doi: "10.1126/science.1146744", more: &[], ..N },
+            Node { id: "ml-polymers", title: "Machine-learned gas membranes", year: "2020", y: 2020,
+                people: "J. Wesley Barnett, Sanat Kumar et al. (Columbia)",
+                summary: "A model trained on measured gas data for about 700 polymers predicted the behaviour of over 11,000 untested \
+ones. The team made two of the most promising, and both beat the known upper bound for separating CO₂ from \
+methane.",
+                why: "Membrane polymers used to be found by trial and error. Here predictions were tested in the laboratory and \
+held up, which is the step many computer-only studies leave out.",
+                recent: true, cite: "J. W. Barnett et al., “Designing exceptional gas-separation polymer membranes using machine learning”, Science Advances (2020)", doi: "10.1126/sciadv.aaz4301", more: &[], ..N },
+            Node { id: "mtr", title: "Large CO₂-capture membrane plant", year: "2024", y: 2024,
+                people: "MTR Carbon Capture (USA)",
+                summary: "In October 2024 MTR announced the completion of a membrane plant at a coal power station near Gillette, \
+Wyoming. It is designed to capture 150 tonnes of CO₂ a day, about 90% of the CO₂ in the gas it treats.",
+                why: "The company calls it the world's largest membrane-based carbon-capture plant. These are design figures: no \
+operating results had been found when this entry was written.",
+                recent: true, cite: "MTR Carbon Capture, press release on completion of the Dry Fork plant (October 2024)", doi: "", more: &[("MTR: Dry Fork 150-ton demonstration plant", "https://mtrccs.com/projects/dry-fork-150-ton-demonstration-plant/"), ("US DOE / NETL announcement", "https://netl.doe.gov/node/14427")], ..N },
             Node { id: "graphene-co2", title: "Scalable graphene membranes for CO₂", year: "2025", y: 2025,
                 people: "Kumar Varoon Agrawal group (EPFL)",
                 summary: "EPFL researchers made porous single-layer graphene membranes for carbon capture in larger \
@@ -427,6 +583,12 @@ vapour passes. Pervaporation separates liquid mixtures by evaporating one compon
 solvent membranes now aim at the most energy-hungry separations in industry, such as crude-oil fractionation.",
         driving_force: "Osmotic pressure difference, vapour-pressure (temperature) difference, or chemical affinity.",
         applications: "Brine concentration, low-grade-heat desalination, ethanol dehydration, solvent recovery, refining.",
+        numbers: &[
+            num("Hot side in membrane distillation", "Up to about 80 °C, so waste heat can drive it", "Wikipedia: Membrane distillation", "https://en.wikipedia.org/wiki/Membrane_distillation"),
+            num("Pore size in membrane distillation", "0.1–0.5 µm", "Wikipedia: Membrane distillation", "https://en.wikipedia.org/wiki/Membrane_distillation"),
+            num("Typical materials for membrane distillation", "Water-repellent PTFE, PVDF or polypropylene", "Wikipedia: Membrane distillation", "https://en.wikipedia.org/wiki/Membrane_distillation"),
+            num("Typical materials for pervaporation", "Polyvinyl alcohol, and zeolite A among the inorganic ones", "Wikipedia: Pervaporation", "https://en.wikipedia.org/wiki/Pervaporation"),
+        ],
         hue: 330,
         nodes: &[
             Node { id: "kober", title: "Pervaporation named", year: "1917", y: 1917,
@@ -445,11 +607,34 @@ experimental study in 1967. It can use low-grade waste heat and treat brines too
                 summary: "GFT's poly(vinyl alcohol) composite membranes dehydrated ethanol beyond the azeotrope that \
 distillation cannot cross. It was the first large industrial pervaporation plant.",
                 cite: "U. Sander, P. Soukup, “Design and operation of a pervaporation plant for ethanol dehydration”, Journal of Membrane Science (1988)", doi: "10.1016/0376-7388(88)80036-x", more: &[], ..N },
+            Node { id: "max-dewax", title: "Max-Dewax solvent recovery", year: "1998", y: 1998,
+                people: "Mobil; W. R. Grace",
+                summary: "In May 1998 Mobil's Beaumont refinery in Texas began using polyimide membranes to recover cold solvent from \
+lubricating oil. It was the first commercial installation of the process and an early large-scale use of \
+nanofiltration in organic solvents.",
+                cite: "L. S. White, A. R. Nitsch, “Solvent recovery from lube oil filtrates with a polyimide membrane”, Journal of Membrane Science (2000)", doi: "10.1016/s0376-7388(00)00517-2", more: &[("Oil & Gas Journal: New membrane process", "https://www.ogj.com/home/article/17230013/new-membrane-process-debottlenecks-solvent-dewaxing-unit")], ..N },
+            Node { id: "naa-plant", title: "Zeolite pervaporation plant", year: "2001", y: 2001,
+                people: "Yoshio Morigami; Hidetoshi Kita et al.",
+                summary: "This paper described the first large-scale pervaporation plant with zeolite membranes: 16 modules of 125 \
+tubes each. It takes solvents such as ethanol from 90% purity to less than 0.2% water.",
+                cite: "Y. Morigami, M. Kondo, J. Abe, H. Kita, K. Okamoto, “The first large-scale pervaporation plant using tubular-type module with zeolite NaA membrane”, Separation and Purification Technology (2001)", doi: "10.1016/s1383-5866(01)00109-5", more: &[], ..N },
             Node { id: "fo", title: "Ammonia–CO₂ forward osmosis", year: "2005", y: 2005,
                 people: "Jeffrey McCutcheon; Robert McGinnis; Menachem Elimelech",
                 summary: "A highly concentrated draw solution of ammonium salts pulls water from seawater by forward \
 osmosis. Gentle heating then decomposes the draw into ammonia and CO₂ gases, which leaves fresh water and can be recycled.",
                 cite: "J. R. McCutcheon, R. L. McGinnis, M. Elimelech, “A novel ammonia–carbon dioxide forward (direct) osmosis desalination process”, Desalination (2005)", doi: "10.1016/j.desal.2004.11.002", more: &[], ..N },
+            Node { id: "osro", title: "Reverse osmosis for solvents", year: "2016", y: 2016,
+                people: "Dong-Yeun Koh; Ryan Lively et al.",
+                summary: "Carbon molecular sieve membranes separated organic liquids by reverse osmosis at room temperature. They \
+could even tell apart xylene isomers, molecules with the same formula and almost the same size.",
+                cite: "D.-Y. Koh, B. A. McCool, H. W. Deckman, R. P. Lively, “Reverse osmosis molecular differentiation of organic liquids using carbon molecular sieve membranes”, Science (2016)", doi: "10.1126/science.aaf1343", more: &[], ..N },
+            Node { id: "spiro-crude", title: "Spirocyclic polymers for crude oil", year: "2020", y: 2020,
+                people: "Kirstie Thompson, Ryan Lively, M. G. Finn et al.",
+                summary: "A new family of rigid, porous polymers separated small organic molecules while soaked in solvent. The \
+membranes split light shale crude oil by molecular size without boiling it.",
+                why: "Refineries separate crude by distillation, which uses a great deal of heat. This showed that a membrane can \
+do part of that work on real crude, and the 2026 crude-oil result in this field came six years later.",
+                recent: true, cite: "K. A. Thompson et al., “N-Aryl–linked spirocyclic polymers for membrane separations of complex hydrocarbon mixtures”, Science (2020)", doi: "10.1126/science.aba9806", more: &[], ..N },
             Node { id: "crude-oil", title: "Room-temperature crude-oil separation", year: "2026", y: 2026,
                 people: "KAIST & Georgia Tech teams",
                 summary: "Reported in June 2026, an inexpensive polyacrylonitrile membrane separated crude-oil fractions \
@@ -471,6 +656,12 @@ several Nobel Prizes. Biology also gives membrane engineers their best benchmark
 water molecules a second and reject almost every ion.",
         driving_force: "Electrochemical gradients maintained by ion pumps (ATP).",
         applications: "Physiology and medicine, drug design, biomimetic membranes.",
+        numbers: &[
+            num("Thickness of the lipid bilayer", "About 4 nm", "Cell Biology by the Numbers", "https://book.bionumbers.org/what-is-the-thickness-of-the-cell-membrane/"),
+            num("Voltage across the inner membrane of mitochondria", "About 160 mV", "Cell Biology by the Numbers", "https://book.bionumbers.org/what-is-the-electric-potential-difference-across-membranes/"),
+            num("Ions passing through one open channel", "About 10 million a second", "Cell Biology by the Numbers", "https://book.bionumbers.org/how-many-ions-pass-through-an-ion-channel-per-second/"),
+            num("Water molecules passing through one aquaporin", "Thousands of millions a second", "NobelPrize.org", "https://www.nobelprize.org/prizes/chemistry/2003/popular-information/"),
+        ],
         hue: 285,
         nodes: &[
             Node { id: "overton", title: "Lipid nature of the cell membrane", year: "1895–1899", y: 1899,
@@ -483,12 +674,38 @@ cell is coated in a lipid-like layer.",
                 summary: "Lipids extracted from red blood cells and spread on water covered about twice the cells' \
 surface area, so the membrane had to be a double layer: the bilayer.",
                 cite: "E. Gorter, F. Grendel, “On bimolecular layers of lipoids on the chromocytes of the blood”, Journal of Experimental Medicine (1925)", doi: "10.1084/jem.41.4.439", more: &[], ..N },
+            Node { id: "goldman", title: "Goldman equation", year: "1943", y: 1943,
+                people: "David E. Goldman",
+                summary: "Goldman worked out the voltage across a membrane that several ions can cross, assuming a constant electric \
+field inside it. Hodgkin and Katz applied it to nerve cells in 1949, and the Goldman–Hodgkin–Katz equation \
+is still taught today.",
+                cite: "D. E. Goldman, “Potential, impedance, and rectification in membranes”, Journal of General Physiology (1943)", doi: "10.1085/jgp.27.1.37", more: &[("A. L. Hodgkin, B. Katz, “The effect of sodium ions on the electrical activity of the giant axon of the squid”, Journal of Physiology (1949)", "https://doi.org/10.1113/jphysiol.1949.sp004310")], ..N },
             Node { id: "hh", title: "Hodgkin–Huxley model", year: "1952", y: 1952,
                 people: "Alan Hodgkin; Andrew Huxley",
                 summary: "Measuring currents in the squid giant axon, they showed that nerve impulses come from \
 voltage-dependent changes in membrane permeability to Na⁺ and K⁺. Their equations still define how excitable \
 membranes are modelled. Nobel Prize 1963.",
                 cite: "A. L. Hodgkin, A. F. Huxley, “A quantitative description of membrane current and its application to conduction and excitation in nerve”, Journal of Physiology (1952)", doi: "10.1113/jphysiol.1952.sp004764", more: &[("NobelPrize.org: Physiology or Medicine 1963", "https://www.nobelprize.org/prizes/medicine/1963/summary/")], ..N },
+            Node { id: "na-k-pump", title: "The sodium–potassium pump", year: "1957", y: 1957,
+                people: "Jens Christian Skou",
+                summary: "In crab nerves Skou found an enzyme that splits ATP and moves ions: it pumps sodium out of the cell and \
+potassium in. It was the first ion-transporting enzyme known, and it won him a share of the 1997 Nobel Prize \
+in Chemistry.",
+                cite: "J. C. Skou, “The influence of some cations on an adenosine triphosphatase from peripheral nerves”, Biochimica et Biophysica Acta (1957)", doi: "10.1016/0006-3002(57)90343-8", more: &[("NobelPrize.org: Chemistry 1997", "https://www.nobelprize.org/prizes/chemistry/1997/press-release/")], ..N },
+            Node { id: "chemiosmosis", title: "Chemiosmotic theory", year: "1961", y: 1961,
+                people: "Peter Mitchell",
+                summary: "Mitchell proposed that cells store energy as a difference in protons across a membrane. Respiration or light \
+pumps protons to one side, and their flow back through an enzyme makes ATP. The idea met strong resistance \
+before it won the 1978 Nobel Prize in Chemistry.",
+                why: "It explains how mitochondria, chloroplasts and bacteria make their energy, and it works only because a \
+membrane keeps the protons apart. It is the living version of getting power from an ion gradient.",
+                landmark: true, cite: "P. Mitchell, “Coupling of phosphorylation to electron and hydrogen transfer by a chemi-osmotic type of mechanism”, Nature (1961)", doi: "10.1038/191144a0", more: &[("NobelPrize.org: Chemistry 1978", "https://www.nobelprize.org/prizes/chemistry/1978/summary/")], ..N },
+            Node { id: "liposomes", title: "Liposomes", year: "1965", y: 1965,
+                people: "Alec Bangham; M. M. Standish; J. C. Watkins",
+                summary: "Phospholipids swollen in water close up into tiny layered spheres that trap salt and let it leak out only \
+slowly, much like a cell membrane. Later named liposomes, they became a standard model membrane and a \
+carrier for medicines.",
+                cite: "A. D. Bangham, M. M. Standish, J. C. Watkins, “Diffusion of univalent ions across the lamellae of swollen phospholipids”, Journal of Molecular Biology (1965)", doi: "10.1016/s0022-2836(65)80093-6", more: &[("Wikipedia: Liposome", "https://en.wikipedia.org/wiki/Liposome")], ..N },
             Node { id: "fluid-mosaic", title: "Fluid mosaic model", year: "1972", y: 1972,
                 people: "S. J. Singer; Garth Nicolson",
                 summary: "In the fluid mosaic model the membrane is a two-dimensional fluid of lipids in which \
@@ -508,11 +725,33 @@ proved it was a dedicated water channel. Agre shared the 2003 Nobel Prize in Che
                 why: "Aquaporins pass water extremely fast while blocking protons and salts, close to the ideal \
 desalination membrane. They inspired biomimetic aquaporin membranes and artificial water channels.",
                 landmark: true, cite: "G. M. Preston, T. P. Carroll, W. B. Guggino, P. Agre, “Appearance of water channels in Xenopus oocytes expressing red cell CHIP28 protein”, Science (1992)", doi: "10.1126/science.256.5055.385", more: &[("P. Agre, “Aquaporin water channels” (Nobel lecture), Angewandte Chemie (2004)", "https://doi.org/10.1002/anie.200460804")], ..N },
+            Node { id: "atp-synthase", title: "Structure of ATP synthase", year: "1994", y: 1994,
+                people: "Jan Pieter Abrahams; John Walker et al.",
+                summary: "The crystal structure of the enzyme's working head showed its three active sites caught in three different \
+states. That supported the idea that a central shaft rotates to make ATP. Walker shared the 1997 Nobel Prize \
+in Chemistry.",
+                cite: "J. P. Abrahams, A. G. W. Leslie, R. Lutter, J. E. Walker, “Structure at 2.8 Å resolution of F1-ATPase from bovine heart mitochondria”, Nature (1994)", doi: "10.1038/370621a0", more: &[("NobelPrize.org: Chemistry 1997", "https://www.nobelprize.org/prizes/chemistry/1997/press-release/")], ..N },
+            Node { id: "lipid-rafts", title: "Lipid rafts", year: "1997", y: 1997,
+                people: "Kai Simons; Elina Ikonen",
+                summary: "Simons and Ikonen proposed that some lipids and cholesterol cluster into small moving platforms inside the \
+fluid membrane. Proteins gather on these rafts to pass signals and to be carried around the cell.",
+                cite: "K. Simons, E. Ikonen, “Functional rafts in cell membranes”, Nature (1997)", doi: "10.1038/42408", more: &[], ..N },
             Node { id: "kcsa", title: "Structure of a K⁺ channel", year: "1998", y: 1998,
                 people: "Roderick MacKinnon",
                 summary: "The crystal structure of the KcsA channel showed a selectivity filter that strips water from \
 K⁺ ions and lets them through about 10,000 times faster than smaller Na⁺. MacKinnon shared the 2003 Nobel Prize.",
                 cite: "D. A. Doyle et al., “The structure of the potassium channel: molecular basis of K⁺ conduction and selectivity”, Science (1998)", doi: "10.1126/science.280.5360.69", more: &[("NobelPrize.org: Chemistry 2003", "https://www.nobelprize.org/prizes/chemistry/2003/summary/")], ..N },
+            Node { id: "piezo", title: "Piezo touch channels", year: "2010", y: 2010,
+                people: "Bertrand Coste; Ardem Patapoutian et al.",
+                summary: "By switching off genes one at a time, this team found two proteins, Piezo1 and Piezo2, that cells need to \
+turn pressure into an electrical signal. Piezo2 proved essential for touch, and Patapoutian shared the 2021 \
+Nobel Prize in Physiology or Medicine.",
+                cite: "B. Coste et al., “Piezo1 and Piezo2 are essential components of distinct mechanically activated cation channels”, Science (2010)", doi: "10.1126/science.1193270", more: &[("NobelPrize.org: Medicine 2021", "https://www.nobelprize.org/prizes/medicine/2021/press-release/")], ..N },
+            Node { id: "trpv1", title: "TRPV1 seen by cryo-EM", year: "2013", y: 2013,
+                people: "Maofu Liao; Erhu Cao; David Julius; Yifan Cheng",
+                summary: "Electron cryo-microscopy resolved the TRPV1 channel, which responds to heat and chilli, at 3.4 Å without \
+growing a crystal. It opened the way to seeing many membrane proteins that refuse to crystallise.",
+                cite: "M. Liao, E. Cao, D. Julius, Y. Cheng, “Structure of the TRPV1 ion channel determined by electron cryo-microscopy”, Nature (2013)", doi: "10.1038/nature12822", more: &[], ..N },
         ],
     },
     // 9 ─────────────────────────────────────────────────────────────────
@@ -525,8 +764,19 @@ and membrane oxygenators take over from the lungs during heart surgery and in EC
 side of a membrane and a cleaning fluid or oxygen flows on the other.",
         driving_force: "Concentration differences (diffusion) plus a small pressure difference (ultrafiltration).",
         applications: "Hemodialysis, hemofiltration, plasma separation, oxygenators and ECMO, drug delivery.",
+        numbers: &[
+            num("Usual hemodialysis schedule at a centre", "Three times a week, about 4 hours each", "NIDDK (US National Institutes of Health)", "https://www.niddk.nih.gov/health-information/kidney-disease/kidney-failure/hemodialysis"),
+            num("Extra fluid pulled through the membrane in high-dose hemodiafiltration", "25.3 litres per session on average in the CONVINCE trial", "New England Journal of Medicine (2023)", "https://doi.org/10.1056/NEJMoa2304820"),
+            num("Typical materials", "Polysulfone and polyethersulfone; also PMMA, polyacrylonitrile and cellulose-based membranes", "Advanced Fiber Materials (2023)", "https://pmc.ncbi.nlm.nih.gov/articles/PMC10068248"),
+        ],
         hue: 350,
         nodes: &[
+            Node { id: "vividiffusion", title: "Dialysis of living blood", year: "1914", y: 1914,
+                people: "John J. Abel; Leonard Rowntree; Benjamin Turner",
+                summary: "Abel's team led the blood of living animals through thin collodion tubes surrounded by fluid, then returned \
+it to the body. They called it vividiffusion. It was a forerunner of the dialysis machine, about 30 years \
+before Kolff treated patients.",
+                cite: "J. J. Abel, L. G. Rowntree, B. B. Turner, “On the removal of diffusible substances from the circulating blood of living animals by dialysis”, Journal of Pharmacology and Experimental Therapeutics (1914)", doi: "10.1016/s0022-3565(25)08227-8", more: &[("History of Medicine: Abel, Rowntree and Turner", "https://historyofmedicine.com/id/1138")], ..N },
             Node { id: "kolff", title: "Artificial kidney", year: "1943", y: 1943,
                 people: "Willem Kolff",
                 summary: "In occupied Netherlands, Kolff wound cellophane sausage casing around a rotating drum in a \
@@ -550,6 +800,19 @@ same design.",
                 summary: "Silicone membrane lungs let oxygen and CO₂ exchange without bubbling gas through the blood. \
 In 1971 a patient was supported on extracorporeal membrane oxygenation (ECMO) for several days and survived.",
                 cite: "J. D. Hill et al., “Prolonged extracorporeal oxygenation for acute post-traumatic respiratory failure (shock-lung syndrome)”, New England Journal of Medicine (1972)", doi: "10.1056/nejm197203232861204", more: &[("T. Kolobow et al., the disposable spiral membrane lung (1970)", "https://doi.org/10.1007/978-1-4684-1857-6_17")], ..N },
+            Node { id: "islets", title: "Encapsulated insulin cells", year: "1980", y: 1980,
+                people: "Franklin Lim; Anthony Sun",
+                summary: "Lim and Sun sealed insulin-making islets inside tiny membrane capsules and implanted them in diabetic rats. \
+One implant corrected the diabetes for two to three weeks.",
+                cite: "F. Lim, A. M. Sun, “Microencapsulated islets as bioartificial endocrine pancreas”, Science (1980)", doi: "10.1126/science.6776628", more: &[], ..N },
+            Node { id: "convince", title: "Hemodiafiltration lowers deaths", year: "2023", y: 2023,
+                people: "Peter Blankestijn et al. (CONVINCE trial)",
+                summary: "In a trial of 1,360 people with kidney failure, half had standard high-flux dialysis and half had high-dose \
+hemodiafiltration, which also pulls at least 23 litres of fluid through the membrane each session. After a \
+median of 30 months, 17.3% had died in the hemodiafiltration group and 21.9% in the dialysis group.",
+                why: "It is strong evidence that how a dialysis membrane is used can affect survival. Everyone in the trial was \
+judged able to reach the high dose, so the result may not apply to every patient.",
+                landmark: true, recent: true, cite: "P. J. Blankestijn et al., “Effect of hemodiafiltration or hemodialysis on mortality in kidney failure”, New England Journal of Medicine (2023)", doi: "10.1056/NEJMoa2304820", more: &[], ..N },
         ],
     },
     // 10 ────────────────────────────────────────────────────────────────
@@ -563,6 +826,12 @@ molecule wide, and metal–organic frameworks, honoured with the 2025 Nobel Priz
 by atom. The latest target is separating ions of nearly the same size, such as lithium from magnesium.",
         driving_force: "Depends on the use: pressure, concentration or electrical potential.",
         applications: "Fuel cells, electrolysers, flow batteries, lithium extraction, precise molecular sieving.",
+        numbers: &[
+            num("Working temperature of a proton-exchange membrane fuel cell", "About 80 °C", "US Department of Energy", "https://www.energy.gov/eere/fuelcells/types-fuel-cells"),
+            num("Thickness of Nafion membranes", "25 µm (Nafion 211) to 183 µm (Nafion 117)", "Open-access study (2022)", "https://pmc.ncbi.nlm.nih.gov/articles/PMC9028467"),
+            num("Typical material for fuel-cell membranes", "Nafion, a fluorinated polymer carrying sulfonic acid groups", "Review in Membranes (2021)", "https://doi.org/10.3390/membranes11030198"),
+            num("Surface inside a couple of grams of MOF-5", "As big as a football pitch", "NobelPrize.org", "https://www.nobelprize.org/prizes/chemistry/2025/popular-information/"),
+        ],
         hue: 45,
         nodes: &[
             Node { id: "track-etch", title: "Track-etched membranes", year: "1962–1965", y: 1962,
@@ -587,6 +856,16 @@ balance but stops the electrolytes mixing. The membrane largely sets the battery
                 summary: "Water and gases flowed through sub-2 nm carbon nanotubes orders of magnitude faster than \
 classical theory predicted, because of their nearly frictionless inner walls.",
                 cite: "J. K. Holt et al., “Fast mass transport through sub-2-nanometer carbon nanotubes”, Science (2006)", doi: "10.1126/science.1126298", more: &[], ..N },
+            Node { id: "block-copolymer", title: "Block-copolymer membranes", year: "2007", y: 2007,
+                people: "Klaus-Viktor Peinemann; Volker Abetz; Peter Simon",
+                summary: "Some polymers arrange themselves into regular patterns. Combining this with the ordinary industrial casting \
+method gave, in one quick step, a membrane whose top layer is full of evenly sized nanometre pores.",
+                cite: "K.-V. Peinemann, V. Abetz, P. F. W. Simon, “Asymmetric superstructure formed in a block copolymer via phase separation”, Nature Materials (2007)", doi: "10.1038/nmat2038", more: &[], ..N },
+            Node { id: "aquaporin-z", title: "Aquaporins built into polymers", year: "2007", y: 2007,
+                people: "Manish Kumar; Wolfgang Meier et al.",
+                summary: "Placing the bacterial water channel Aquaporin Z in the walls of polymer bubbles made them up to about 800 \
+times more permeable to water, while salt, urea and glucose stayed out. It showed that a protein from nature could be put to work in a man-made membrane.",
+                cite: "M. Kumar et al., “Highly permeable polymeric membranes based on the incorporation of the functional water channel protein Aquaporin Z”, PNAS (2007)", doi: "10.1073/pnas.0708762104", more: &[], ..N },
             Node { id: "go", title: "Graphene-oxide membranes", year: "2012 / 2014", y: 2012,
                 people: "Rahul Nair, Andre Geim et al.",
                 summary: "Stacked graphene-oxide sheets were helium-tight yet let water vapour through unimpeded (2012). \
@@ -597,6 +876,11 @@ Two years later the same group showed that their capillaries sieve out ions larg
                 summary: "Pores etched into one-atom-thick graphene rejected almost all salt while passing water \
 rapidly. It was the first experimental desalination with a single atomic layer.",
                 cite: "S. P. Surwade et al., “Water desalination using nanoporous single-layer graphene”, Nature Nanotechnology (2015)", doi: "10.1038/nnano.2015.37", more: &[], ..N },
+            Node { id: "pap-membrane", title: "Hydroxide-exchange membranes", year: "2019", y: 2019,
+                people: "Junhua Wang; Yushan Yan et al. (Delaware)",
+                summary: "These membranes carry hydroxide ions instead of protons, so fuel cells can use less platinum. A new polymer \
+without weak ether bonds ran for 300 hours at 95 °C, a severe test for this kind of membrane.",
+                cite: "J. Wang et al., “Poly(aryl piperidinium) membranes and ionomers for hydroxide exchange membrane fuel cells”, Nature Energy (2019)", doi: "10.1038/s41560-019-0372-8", more: &[], ..N },
             Node { id: "mof-nobel", title: "Nobel Prize for MOFs", year: "2025", y: 2025,
                 people: "Susumu Kitagawa; Richard Robson; Omar M. Yaghi",
                 summary: "The 2025 Nobel Prize in Chemistry honoured the development of metal–organic frameworks: \
